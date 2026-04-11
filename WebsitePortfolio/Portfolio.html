@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christopher L Nizza | BSN Nursing Student</title>
+  <style>
+    :root {
+      --primary: #007bff;     /* Nursing-friendly blue */
+      --text: #333;
+      --bg: #f8f9fa;
+      --dark: #222;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #0056b3);
+      color: white;
+      text-align: center;
+      padding: 120px 20px;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    h1 { font-size: 3.6rem; margin-bottom: 10px; }
+    h2 { font-size: 2.3rem; margin-bottom: 40px; text-align: center; color: var(--dark); }
+
+    .subtitle { font-size: 1.5rem; opacity: 0.95; margin-bottom: 20px; }
+
+    nav {
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      list-style: none;
+      padding: 15px 0;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { color: var(--primary); }
+
+    section { padding: 90px 0; }
+
+    /* About with Photo */
+    .about {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .about-photo { flex: 0 0 280px; text-align: center; }
+
+    .about-photo img {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 8px solid white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .about-text { flex: 1; min-width: 300px; }
+
+    .about p { font-size: 1.15rem; margin-bottom: 20px; }
+
+    .timeline {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .timeline-item {
+      margin-bottom: 40px;
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 12px;
+      top: 8px;
+      width: 16px;
+      height: 16px;
+      background: var(--primary);
+      border-radius: 50%;
+      border: 3px solid white;
+      box-shadow: 0 0 0 3px var(--primary);
+    }
+
+    .timeline-item h3 { margin-bottom: 5px; color: var(--dark); }
+
+    .timeline-item .date {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .experience-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    .experience-card:hover { transform: translateY(-8px); }
+
+    .experience-info { padding: 22px; }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .skill {
+      background: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      font-weight: 500;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 32px;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .btn:hover {
+      background: #0056b3;
+      transform: translateY(-3px);
+    }
+
+    .contact {
+      text-align: center;
+      background: var(--dark);
+      color: white;
+    }
+
+    .social-icons a {
+      color: white;
+      font-size: 1.8rem;
+      margin: 0 15px;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover { color: var(--primary); }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: #1a1a1a;
+      color: #888;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#missionstatement">Mission Statement</a></li>
+      <li><a href="#careergoals">Career Goals</a></li>
+      <li><a href="#patientcareexperience">Patient Care Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="professionaldomains">Professional Domains</a></li>
+      <li><a href="#skills">Professional Skills</a></li>
+      <li><a href="#resume">Resume</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <header>
+    <div class="container">
+      <h1>Hi, I'm <span style="color:#fff;">Christopher L. Nizza</span></h1>
+      <p class="subtitle">BSN Nursing Student | U.S. Navy Hospital Corpsman (Veteran) | Passionate Future Registered Nurse</p>
+      <a href="#patientcareexperience" class="btn">View My Patient Care Experience</a>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container about">
+      <div class="about-photo">
+        <!-- Place photo -->
+        <img src="assets/PXL_20260408_171417447-EDIT.jpg" 
+             alt="Christopher L. Nizza Professional Photo">
+      </div>
+      <div class="about-text">
+        <h2>About Me</h2>
+        <p>
+          I am a dedicated BSN Nursing student at Montana State University with a robust clinical foundation built during my five years of service as a U.S. Navy Hospital Corpsman. 
+          My experience spans from providing high-stakes emergency interventions and Tactical Combat Casualty Care in austere environments with the 2nd Marine Division to managing patient care and complex medication administration in traditional clinical and assisted living settings.
+        </p>
+        <p>
+          I am driven by a commitment to clinical excellence, finding creative solutions to complex medical challenges, and delivering compassionate, evidence-based care to every patient I serve.
+        </p>
+
+        <h3 style="margin-top:30px; font-size:1.4rem;">My Philosophy of Nursing</h3>
+        <p style="font-style:italic;">
+          "Nursing is not just a profession — it is a calling to serve others with empathy, respect, and clinical excellence. 
+          I believe every patient deserves holistic care that addresses their physical, emotional, and spiritual needs."
+        </p>
+        
+        <a href="C:\Users\Chris Scars\OneDrive\Documents\Personal\WebsitePortfolio" class="btn" download>Download Resume</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Statement -->
+  <section id="missionstatement" style="background:#fff;">
+    <div class="container">
+      <h2>Mission Statement</h2>
+      <p style="max-width:800px; margin:0 auto; font-size:1.2rem; text-align:center;">
+       Drawing upon a seasoned professional journey from U.S. Navy Hospital Corpsman to Bachelor of Science in Nursing from MSU, my mission is to embody resilience and service-oriented leadership in healthcare.
+       I am dedicated to using my clinical foundation in high-acuity, diverse environments to serve selflessly and ensure that every patient feels holistically seen and heard. I approach my vocation knowing I have been entrusted with the ultimate responsibility: safeguarding a person’s life.
+       My commitment is to advocate for patient safety, build health literacy, and maintain the impeccable integrity and fierce dedication demanded of a BSN, a veteran, and a professional leader.
+      </p>
+      
+    </div>
+  </section>
+
+  <!-- Career Goals -->
+  <section id="careergoals">
+    <div class="container">
+      <h2>Career Goals</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>Short-Term Goals</h3>
+          <p>Excel in my BSN program at Montana State University, gain diverse clinical experience through rotations, and secure a new graduate RN position in acute care or emergency settings.</p>
+        </div>
+        <div class="timeline-item">
+          <h3>Long-Term Goals</h3>
+          <p>Become a highly skilled Registered Nurse specializing in emergency/trauma nursing, pursue advanced certifications (e.g., TNCC, ACLS, CCRN), and eventually contribute to training and leadership in civilian healthcare systems.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Patient Care Experience -->
+  <section id="patientcareexperience" style="background:#fff;">
+    <div class="container">
+      <h2>Patient Care Experience</h2>
+      <div class="experience-grid">
+      
+
+        <div class="experience-card">
+          <div class="experience-info">
+            <h3>United States Navy – Hospital Corpsman</h3>
+            <div class="date">March 2013 – March 2018</div>
+            <p>Delivered acute and emergency care in high-pressure environments, including advanced trauma interventions, hemorrhage control, airway management, triage, and mass casualty response. Educated and trained over 50 personnel in BLS and emergency response.
+      
+            </p>
+          </div>
+        </div>
+
+        <div class="experience-card">
+          <div class="experience-info">
+            <h3>Frontier Assisted Living – Medication Technician</h3>
+            <div class="date">December 2021 – May 2022</div>
+            <p>Managed safe medication administration for 50+ residents, performed vital sign monitoring and physical assessments, maintained accurate MARs, and served as first responder for on-site medical emergencies.</p>
+          </div>
+        </div>
+        <div class="experience-card">
+          <h3>MSU-Bozeman BSN Programn T1: Clincals</h3>
+          <div class="date">January 2026- May 2026</div>
+          <p>During this clinical rotation, I spent 12 total hours dedicated to comprehensive geriatric care. The experience began with an intensive four-hour chart review and patient familiarization period, 
+            where I analyzed medical histories to anticipate care needs. This was followed by an eight-hour clinical shift focused on holistic patient support. I conducted full physical assessments and patient interviews, 
+            gaining proficiency in identifying age-related physiological changes. Beyond clinical tasks, I assisted residents with ADLs and worked alongside staff caregivers, reinforcing my commitment to compassionate, team-based nursing care.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="container">
+      <h2>Education</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>Bachelor of Science in Nursing (BSN)</h3>
+          <div class="date">Montana State University • January 2025 – December 2027 (Expected)</div>
+        </div>
+        <div class="timeline-item">
+          <h3>Bachelor of Science in Exercise Science</h3>
+          <div class="date">California State University, Monterey Bay • Graduated May 2021</div>
+        </div>
+        <div class="timeline-item">
+          <h3>Associate in Science in Kinesiology</h3>
+          <div class="date">Monterey Peninsula Community College • Graduated May 2020</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Professional Domains section-->
+<section id="professionaldomains" style="background:#ffff;"
+  <div class="container">
+  </div>
+    <h2>Professional Domains</h2>
+    <p style="text-align:center; max-width:700px; margin:0 auto 50px; font-size:1.1rem;">
+
+    </p>
+
+
+
+
+  <!-- Professional Skills -->
+  <section id="skills" style="background:#fff;">
+    <div class="container">
+      <h2>Professional Skills & Competencies</h2>
+      <div class="skills">
+        <div class="skill">Emergency Medicine & Trauma Care</div>
+        <div class="skill">Tactical Combat Casualty Care (TCCC)</div>
+        <div class="skill">Medication Administration</div>
+        <div class="skill">Patient Assessment & Triage</div>
+        <div class="skill">Wound Care & IV Therapy</div>
+        <div class="skill">EKG Monitoring & Phlebotomy</div>
+        <div class="skill">BLS Certified</div>
+        <div class="skill">Electronic Medical Records (EMR)</div>
+        <div class="skill">Team Leadership & Training</div>
+        <div class="skill">High-Pressure Decision Making</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resume Section -->
+  <section id="resume">
+    <div class="container" style="text-align:center;">
+      <h2>Resume</h2>
+      <p style="margin:20px 0; font-size:1.1rem;">
+        View or download my full professional resume below.
+      </p>
+      <iframe src="assets/Christopher L Nizza Resume_V1_Draft.pdf" width="600" height="400"></iframe>
+      
+      <!-- Think about embedding-->
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2 style="color:white;">Let's Connect</h2>
+      <p style="font-size:1.2rem; margin:25px 0;">
+        Open to networking, clinical opportunities, internships, or new graduate RN positions.<br>
+        Phone: (406) 946-1306 | Email: Christopher.L.Nizza@gmail.com
+      </p>
+
+      <div class="social-icons" style="margin:30px 0;">
+        <a href="https://www.linkedin.com/in/christopher-nizza-4642a7228/" target="_blank">in</a>
+        <!-- Think about github -->
+      </div>
+
+      <a href="Christopher_L_Nizza_Resume_V1_Draft.pdf" class="btn" style="background:white; color:var(--dark);" download>Download Resume</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Christopher L. Nizza • BSN Nursing Student • Livingston, Montana</p>
+    <p>U.S. Navy Veteran • Committed to compassionate, evidence-based, and high-acuity patient care</p>
+  </footer>
+
+  <script>
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
